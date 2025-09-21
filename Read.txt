@@ -1,0 +1,54 @@
+===========================
+ Mocktest Backend (RRB/Bank Exam Style)
+===========================
+
+📌 Required Packages:
+- express
+- mongoose
+- cors
+- dotenv
+- nodemon (dev only)
+
+📌 Setup Steps:
+1. Install dependencies
+   npm install
+   npm install --save-dev nodemon
+
+2. Configure MongoDB
+   - Local: mongodb://127.0.0.1:27017/mocktest
+   - Or paste Atlas URI in .env file
+
+3. Run server
+   npm run dev
+
+   API will start on: http://localhost:5000
+
+4. Seed database
+   npm run seed
+
+   ✅ 12 Percentage Questions will be inserted.
+
+📌 API Routes:
+
+- GET /api/questions
+  Returns questions (without correctIndex).
+
+- POST /api/admin/questions
+  Add new question (requires body: { text, options, correctIndex }).
+
+- POST /api/attempts/start
+  Start new attempt. Body: { userId, questionIds }.
+
+- PATCH /api/attempts/:id
+  Autosave one answer. Body: { questionId, selectedIndex, status }.
+
+- POST /api/attempts/:id/submit
+  Submit attempt, compute score.
+
+- GET /api/attempts/:id
+  Get attempt details (for review).
+
+📌 Notes:
+- `correctIndex` is hidden from /api/questions, only backend uses it for scoring.
+- `attempts` collection keeps answers, status, score.
+- Extend with User model & auth for multi-user system.
