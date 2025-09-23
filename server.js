@@ -19,10 +19,9 @@ app.get('/api/questions', async (req, res) => {
   let filter = {};
   if (subject) filter.section = subject;
 
-  const questions = await Question.aggregate([
-    { $match: filter },
-    { $sample: { size: 50 } }  // change 50 → how many max you want
-  ]);
+  const questions = await Question.find(filter)
+  .limit(5000)
+  .sort({ _id: 1 });
 
   const forClient = questions.map(q => ({
     _id: q._id,
